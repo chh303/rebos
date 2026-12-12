@@ -1,41 +1,42 @@
-import { StyleSheet, Image, Text, View } from "react-native";
-import Card from "./components/Card";
-import Navigations from "./components/Navigations";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { NavigationContainer } from "@react-navigation/native";
-import Home from "./components/Home";
-import Settings from "./components/Settings";
-import Task from "./components/Task";
-import TaskScreen from "./screens/TaskScreen";
-const cards = new Array(15).fill(null).map((v, i) => i + 1);
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { AppProvider, useApp } from "./state/AppContext";
+import { RootStackParamList } from "./navigation/types";
+import LoginScreen from "./screens/LoginScreen";
+import HomeScreen from "./screens/HomeScreen";
+import GameScreen from "./screens/GameScreen";
+import AddTaskScreen from "./screens/AddTaskScreen";
+import TeamScreen from "./screens/TeamScreen";
+// import SettingsScreen from "./screens/SettingsScreen";
+//<Stack.Screen name="Settings" component={SettingsScreen} />
 const Stack = createNativeStackNavigator<RootStackParamList>();
-export default function App() {
+
+function RootNavigator() {
+  const { state } = useApp();
+  const loggedIn = state.users.some((u) => u.id === state.currentUserId);
+
   return (
-    <NavigationContainer>
-      <Stack.Navigator>
-        <Stack.Screen name="Home" component={Home} />
-        <Stack.Screen name="Task" component={TaskScreen} options={{ title: "Tasks"}} />
-        <Stack.Screen name="Settings" component={Settings} />
-      </Stack.Navigator>
-    </NavigationContainer>
-);
+    <Stack.Navigator>
+      {loggedIn ? (
+        <>
+          <Stack.Screen name="Home" component={HomeScreen} />
+          <Stack.Screen name="Game" component={GameScreen} />
+          <Stack.Screen name="AddTask" component={AddTaskScreen} options={{ title: "New task"}} />
+          <Stack.Screen name="Team" component={TeamScreen} />
+        </>
+      ) : (
+          <Stack.Screen name="Login" component={LoginScreen} options={{ title: "Who are you?"}} />
+      )}
+    </Stack.Navigator>
+  );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    flexDirection: "grid",
-    flexWrap: "wrap",
-    alignItems: "center",
-    justifyContent: "space-around",
-    padding: 16,
-    gap: 12,
-    backgroundColor: "ghostwhite",
-},
-  Box: {
-    width: "48%",
-    aspectRatio: 1,
-    backgroundColor: "lightgray",
-},
-});
-
+export default function App() {
+  return (
+    <AppProvider>
+      <NavigationContainer>
+        <RootNavigator />
+      </NavigationContainer>
+    </AppProvider>
+  );
+}

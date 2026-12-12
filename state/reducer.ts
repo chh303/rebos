@@ -23,6 +23,7 @@ export const initialState: AppState = {
     { id: "admin", name: "Admin", role: "admin" },
     { id: "red", name: "Team Red", role: "player" },
     { id: "blue", name: "Team Blue", role: "player"},
+    { id: "purple", name: "Team Purple", role: "player"},
 ],
   corruentUserId: null,
   games: [{ id: "demo", title: "Demo game", adminId: "admin", tasks: [] }],
@@ -31,6 +32,15 @@ export const initialState: AppState = {
 
 export function reducer(state: AppState, action: Action): AppState {
   switch (action.type) {
+    case "switchUser":
+      return { ...state, currentUserId: action.userId };
+    
+    case "logout":
+      return { ...state, currentUserId: null };
+
+    case "createGame":
+      return { ...state, games: [...state.games, action.game ] };
+
     case "addTask":
       return {
         ...state,
@@ -46,7 +56,35 @@ export function reducer(state: AppState, action: Action): AppState {
             ? { ...g, tasks: g.tasks.filter((t) => t.id !== action.taskId) }
             : g
         ),
+        submissions: state.submissions.filter((s) => !(s.gameId === action.gameId && s.taskId === action.taskId)
+        ),
       }
+case "submitPhoto": {
+  const s = action.submission;   // ✅ read it from the action
+  return {
+    ...state,
+    submissions: [
+      ...state.submissions.filter(
+        (x) => !(x.gameId === s.gameId && x.taskId === s.taskId && x.playerId === s.playerId)
+      ),
+      s,
+    ],
+  };
+}
+    case "review":
+      return {
+        ...state,
+          submissions: state.submissions.map((s) => 
+            s.id === action.submissionId
+              ? { ...s, status: action.status, pointsAwarded: action.points }
+              : s
+          ),
+      };
+  
+    case "load":
+      return action.state;
+
+
     default:
       return state;
   }

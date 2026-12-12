@@ -16,4 +16,5 @@ export type Submission = {
     photoUri: string;
     status: SubmissionStatus;
     pointsAwarded: number;
+    submittedAt: number; // use Date.now() when submit
 };

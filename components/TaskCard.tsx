@@ -1,24 +1,24 @@
 
-import { Button, Text,View, StyleProp, ViewStyle, StyleSheet} from "react-native";
+import { Button, Text, View, StyleSheet, StyleProp, ViewStyle } from "react-native";
 import Card from "./Card";
-import { Task } from "../models/Task";
+import { RebusTask } from "../models/types";
+
 type Props = {
-  task: Task;
-  onToggle: (id: number) => void;
-  onRemove: (id: number) => void;
+  task: RebusTask;
+  onRemove?: (id: string) => void;
   style?: StyleProp<ViewStyle>;
 };
 
 export default function TaskCard({ task, onToggle, onRemove, style}: Props) {
   return (
   <Card title={task.title} style={style}>
-    <Text>{task.desc}</Text>
-    <Text>{task.points}</Text>
-    <Text>{task.done ? "✅ Finished" : "Not done"}</Text>
-    <View style={styles.buttons}>
-      <Button title={task.done ? "Undo" : "Finish"} onPress={() => onToggle(task.id)} />
-      <Button title="Remove" color="red" onPress={() => onRemove(task.id)} />
-    </View>
+    <Text numberOfLines={2}>{task.desc}</Text>
+    <Text>{task.points} points</Text>
+    {onRemove && (
+      <View style={styles.buttons}>
+        <Button title="Remove" color="red" onPress={() => onRemove(task.id)} />
+      </View>
+    )}
   </Card>
   );
 }
@@ -26,7 +26,7 @@ export default function TaskCard({ task, onToggle, onRemove, style}: Props) {
 const styles = StyleSheet.create({
   buttons: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent: "flex-end",
     marginTop: 8,
   },
 });
