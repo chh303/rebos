@@ -15,6 +15,8 @@ export type Action =
 | { type: "submitPhoto"; submission: Submission }
 | { type: "review"; submissionId: string; status: "approved" | "rejected"; points: number }
 | { type: "switchUser"; userId: string }
+| { type: "removeGame"; gameId: string }
+| { type: "renameGame"; gameId: string, title: string }
 | { type: "load"; state: AppState };
 
 // A test game
@@ -27,7 +29,7 @@ export const initialState: AppState = {
 ],
   corruentUserId: null,
   games: [{ id: "demo", title: "Demo game", adminId: "admin", tasks: [] }],
-  submissions: [],
+  submissions: [], // TODO: move submissions into games.
 };
 
 export function reducer(state: AppState, action: Action): AppState {
@@ -59,18 +61,25 @@ export function reducer(state: AppState, action: Action): AppState {
         submissions: state.submissions.filter((s) => !(s.gameId === action.gameId && s.taskId === action.taskId)
         ),
       }
-case "submitPhoto": {
-  const s = action.submission;   // ✅ read it from the action
-  return {
-    ...state,
-    submissions: [
-      ...state.submissions.filter(
-        (x) => !(x.gameId === s.gameId && x.taskId === s.taskId && x.playerId === s.playerId)
-      ),
-      s,
-    ],
-  };
-}
+    case "removeGame":
+      return {
+        ...state,
+        games: state.games.filter((t) => t.id !== action.gameId),
+        submissions: state.submissions.filter((s) => !(s.gameId === action.gameId && s.taskId === action.taskId)
+        ),
+    }
+    case "submitPhoto": {
+      const s = action.submission;   // ✅ read it from the action
+      return {
+        ...state,
+        submissions: [
+          ...state.submissions.filter(
+          (x) => !(x.gameId === s.gameId && x.taskId === s.taskId && x.playerId === s.playerId)
+          ),
+        s,
+      ],
+    };
+  }
     case "review":
       return {
         ...state,
@@ -81,6 +90,13 @@ case "submitPhoto": {
           ),
       };
   
+    case "renameGame":
+      return {
+        ...state,
+        games: state.games.map((g) => 
+          g.id === action.gameId ? { ...g, title: action.title } : g
+        ),
+      };
     case "load":
       return action.state;
 

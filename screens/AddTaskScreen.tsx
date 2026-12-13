@@ -16,7 +16,7 @@ export default function AddTaskScreen({ route, navigation}: Props) {
   const [points, setPoints] = useState("5");
   
   const pointsNumber = Number(points);
-  const valid = title.trim().length > 0 && Number.isInteger(pointsNumber) && pointsNumber > 0;
+  const valid = title.trim().length > 0 && Number.isInteger(pointsNumber) && pointsNumber > 0 && pointsNumber < 999;
 
   function save() {
     if (!valid) return;
@@ -59,6 +59,7 @@ export default function AddTaskScreen({ route, navigation}: Props) {
             value={points}
             onChangeText={setPoints}
             keyboardType="numeric"
+            maxLength={3} // limits the points to 3 digits
             />
 
             <Pressable

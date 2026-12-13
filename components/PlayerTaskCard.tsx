@@ -36,7 +36,7 @@ export function PlayerTaskCard({ task, submission, busy, onSubmit, onViewPhoto }
       
       {canSubmit && (
         <Pressable
-          disable={busy}
+          disabled={busy}
           onPress={onSubmit}
           style={({ pressed }) => [styles.button, { opacity: pressed || busy ? 0.5 : 1}]}>
           {busy ? <ActivityIndicator color="white" /> : <Text style={styles.buttonText}>{buttonLabel}</Text>}

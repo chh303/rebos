@@ -63,7 +63,7 @@ export function SubmissionCard({ submission, task, playerName, onViewPhoto }: Pr
         ) : (
           <Text style={[styles.status, s.status === "approved" ? styles.approvedText : styles.rejectedText]}>
             {statusLabel[s.status]}
-            {s.status === "approved" ? ` - +${s.pointsAwarded} p` : ""}
+            {s.status === "approved" ? `  +${s.pointsAwarded} p` : ""}
           </Text>
         )}
       </View>

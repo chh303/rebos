@@ -1,4 +1,4 @@
-import { FlatList, Pressable, StyleSheet, Text } from "react-native";
+import { FlatList, Pressable, StyleSheet, Text, Alert } from "react-native";
 import { useApp } from "../state/AppContext";
 import TaskCard from "./TaskCard";
 
@@ -15,7 +15,12 @@ export function AdminTasks({gameId, onAddTask }: Props) {
   if (!game) return <Text>Game not found.</Text>;
 
   function removeTask(taskId: string) {
-    dispatch({ type: "removeTask", gameId, taskId });
+    Alert.alert("Delete task?", "Task and submissions will be deleted permamently.", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Delete", style: "destructive", onPress: () => { dispatch({ type: "removeTask", gameId, taskId });
+        },
+      },
+    ]); 
 }
 
 return (

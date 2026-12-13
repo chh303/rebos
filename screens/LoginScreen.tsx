@@ -1,4 +1,4 @@
-import { FlatList, Pressable, Text, StyleSheet } from "react-native";
+import { FlatList, Pressable, Text, StyleSheet, Image } from "react-native";
 import { useApp } from "../state/AppContext";
 
 export default function LoginScreen() {
@@ -14,6 +14,10 @@ renderItem={({ item }) => (
           style={styles.user}
           onPress={() => dispatch({ type: "switchUser", userId: item.id })}
         >
+          <Image
+            source={{ uri: `https://api.dicebear.com/10.x/pixel-art/png?seed=${Math.random()}` }}
+            style={styles.avatar}
+          />
           <Text style={styles.name}>{item.name}</Text>
           <Text>{item.role === "admin" ? "Game master" : "Player"}</Text>
         </Pressable>
@@ -23,7 +27,8 @@ renderItem={({ item }) => (
 }
 
 const styles = StyleSheet.create({
-    list: { padding: 16, gap: 12 },
-    user: { padding: 16, backgroundColor: "white", borderRadius: 8 },
-    name: { fontWeight: "bold", fontSize: 16 },
+    list:   { padding: 16, gap: 12 },
+    user:   { flexDirection: "row", alignItems: "center", gap: 12, padding: 16, backgroundColor: "white", borderRadius: 8 },
+    avatar: { width: 40, height: 40, backgroundColor: "lightgrey" },
+    name:   { fontWeight: "bold", fontSize: 16 },
 });

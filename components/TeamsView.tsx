@@ -24,7 +24,7 @@ export function TeamsView({ gameId, onOpenTeam }: Props) {
         pending: subs.filter((s) => s.status === "pending").length,
       };
     })
-    .sort((a, b) => b.points - a.points);
+    .sort((a, b) => b.points - a.points || b.pending - a.pending);
 
   return (
     <FlatList

@@ -26,6 +26,7 @@ export function AdminGame({ gameId, onAddTask, onOpenTeam }: Props) {
     (s) => s.gameId === gameId && s.status === "pending"
   ).length;
 
+  
   return (
     <View style={styles.container}>
       <View style={styles.tabBar}>
