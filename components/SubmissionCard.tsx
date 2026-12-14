@@ -41,7 +41,7 @@ export function SubmissionCard({ submission, task, playerName, onViewPhoto }: Pr
             : ""}
         </Text>
       </View>
-      {playerName && <Text>{task ? `${task.title} (${task.points} p)` : "Delete task"}</Text>}
+      {playerName && <Text>{task ? `${task.desc} (${task.points} p)` : "Delete task"}</Text>}
       
       <Pressable onPress={() => onViewPhoto(s.photoUri)}>
         <Image source={{ uri: s.photoUri }} style={styles.photo} />

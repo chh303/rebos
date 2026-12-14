@@ -55,7 +55,7 @@ export default function GameScreen({ route, navigation }: Props) {
       title: game.title, 
       headerRight: isOwner 
         ? () =>
-        <Button color="black" title="..." onPress={openMenu} />
+        <Button color="black" title="⚙️" onPress={openMenu} />
         : undefined,
     });
   }, [navigation, game?.title, isOwner]);

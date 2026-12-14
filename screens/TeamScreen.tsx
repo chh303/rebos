@@ -40,6 +40,7 @@ export default function TeamScreen({ route, navigation }: Props) {
           ) : (
             <View style={styles.missing}>
               <Text style={styles.title}>{item.title} ({item.points} p)</Text>
+              <Text>{item.desc}</Text>
               <Text style={styles.muted}>Not submitted yet</Text>
             </View>
           );
